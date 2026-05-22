@@ -1,11 +1,30 @@
-<div align="center">
+# KSP Dominion Group / EchoTrack Weekly Report System
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+A role-based weekly report system for KSP Dominion Group and EchoTrack. 
+Supports students submitting weekly reports, and Admin, Program Managers, Coaches, and Instructors reviewing, tracking, and engaging with those reports.
 
-  <h1>Built with AI Studio</h2>
+## Prerequisites
+- Node.js (v18+)
+- SQLite (included)
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+## Setup
+1. Copy the example environment file:
+   `cp .env.example .env`
+2. Update the `.env` file with a secure `JWT_SECRET`.
+3. Install dependencies:
+   `npm install`
+4. Setup the database and run migrations:
+   `npx prisma db push`
+   *(Optional)* Seed default data:
+   `NODE_ENV=development npx prisma db seed`
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## Running Locally
+Start both the Vite frontend and Express backend:
+`npm run dev`
 
-</div>
+## Roles
+- **Admin**: Full access.
+- **Program Manager**: Views their assigned students, coaches, and alerts.
+- **Coach**: Tracks individual student progress and flags alerts.
+- **Instructor**: Views class feedback and performance metrics.
+- **Student**: Submits weekly reports and views class tracking.
